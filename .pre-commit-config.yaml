@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: check-staged-emails
+        name: Check staged additions for email addresses
+        entry: python3 scripts/check_staged_emails.py
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: check-staged-diff
+        name: Check staged diff whitespace
+        entry: git --no-pager diff --cached --check
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -14,3 +14,22 @@
 - [`basics/`](basics/): 言語の基本的な動作確認用サンプル
 
 各テーマの実行方法と必要なツールは、それぞれのREADMEを参照してください。
+
+## コミット前チェック（試験導入）
+
+コミット時に、ステージ済み差分に対して次のチェックを実行できます。
+
+- Gitleaksで秘密情報らしい値を検出
+- 追加された行にメールアドレス形式の文字列がないか確認
+- `git diff --cached --check` で空白の問題を確認
+
+Debian/Ubuntuでは、まず `pre-commit`、Python 3、Goを用意します。Gitleaksのフックは初回実行時にネットワーク経由で取得・構築されるため、Goは設定したGitleaksのバージョンが要求する版を使用してください。
+
+```sh
+sudo apt update
+sudo apt install -y pre-commit python3 golang-go
+pre-commit install
+pre-commit run --all-files
+```
+
+以後は `git commit` のたびにフックが実行されます。メールアドレス検査はステージ済み差分で新たに追加された行が対象です。氏名などメールアドレス以外の個人情報や、Gitのコミット作者情報までは検査しません。このフックはローカルでの予防策であり、CIやホスティングサービス側の保護機能の代替ではありません。
