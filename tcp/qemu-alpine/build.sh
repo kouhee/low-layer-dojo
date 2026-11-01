@@ -57,8 +57,8 @@ printf '%s\n' \
     'https://dl-cdn.alpinelinux.org/alpine/v3.24/community' \
     > "$ROOTFS/etc/apk/repositories"
 
-cp "$SCRIPT_DIR/../raw_tcp_no_ack.py" \
-    "$SCRIPT_DIR/../tcp_server.py" \
+cp "$SCRIPT_DIR/../python/raw_tcp_no_ack.py" \
+    "$SCRIPT_DIR/../python/tcp_server.py" \
     "$ROOTFS/root/tcp-lab/"
 
 mount --bind /dev "$ROOTFS/dev"

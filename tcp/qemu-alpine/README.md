@@ -22,7 +22,7 @@ ssh-keygen -t ed25519 -f ~/.ssh/tcp-lab -C qemu-tcp-lab
 ## 2. Alpineイメージをビルドして起動
 
 ```sh
-cd python/tcp/qemu-alpine
+cd tcp/qemu-alpine
 ```
 
 ```sh
